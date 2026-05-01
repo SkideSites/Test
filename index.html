@@ -1,0 +1,1031 @@
+cat > /mnt/user-data/outputs/le-repere.html << 'HTMLEOF'
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Le Repère — Restaurant à Compiègne</title>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,600;1,300;1,400&family=Cinzel:wght@400;600&family=Jost:wght@300;400;500&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --gold: #C9A84C;
+    --gold-light: #E8C97A;
+    --dark: #FAF6EE;
+    --dark-2: #FFFFFF;
+    --dark-3: #F5EFE4;
+    --cream: #2B1F0A;
+    --cream-2: #3D2E10;
+    --stone: #7A6A50;
+    --text-light: #4A3D28;
+  }
+
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+
+  html { scroll-behavior: smooth; }
+
+  body {
+    background: var(--dark);
+    color: var(--cream);
+    font-family: 'Jost', sans-serif;
+    font-weight: 300;
+    overflow-x: hidden;
+  }
+
+  /* ── NAV ── */
+  nav {
+    position: fixed;
+    top: 0; left: 0; right: 0;
+    z-index: 100;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 20px 60px;
+    background: linear-gradient(to bottom, rgba(250,246,238,0.97) 0%, transparent 100%);
+    transition: background 0.4s;
+  }
+  nav.scrolled { background: rgba(250,246,238,0.98); backdrop-filter: blur(12px); box-shadow: 0 2px 20px rgba(43,31,10,0.08); }
+  .nav-logo {
+    font-family: 'Cinzel', serif;
+    font-size: 22px;
+    letter-spacing: 4px;
+    color: var(--gold);
+    text-decoration: none;
+  }
+  .nav-logo span { color: var(--cream); font-size: 11px; display: block; letter-spacing: 6px; margin-top: 2px; font-family: 'Jost', sans-serif; font-weight: 300; }
+  .nav-links { display: flex; gap: 40px; list-style: none; }
+  .nav-links a {
+    color: var(--cream-2);
+    text-decoration: none;
+    font-size: 12px;
+    letter-spacing: 3px;
+    text-transform: uppercase;
+    transition: color 0.3s;
+    font-family: 'Jost', sans-serif;
+    font-weight: 400;
+  }
+  .nav-links a:hover { color: var(--gold); }
+  .nav-cta {
+    background: var(--gold);
+    color: #fff !important;
+    padding: 10px 24px;
+    font-weight: 500 !important;
+    transition: background 0.3s, transform 0.2s !important;
+  }
+  .nav-cta:hover { background: var(--gold-light) !important; transform: translateY(-1px); color: #fff !important; }
+
+  /* ── HERO ── */
+  .hero {
+    height: 100vh;
+    position: relative;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    overflow: hidden;
+  }
+  .hero-bg {
+    position: absolute;
+    inset: 0;
+    background-image: url('https://images.unsplash.com/photo-1517248135467-4c7edcad34c4?w=1800&q=80');
+    background-size: cover;
+    background-position: center;
+    filter: brightness(0.45);
+    transform: scale(1.05);
+    animation: slowZoom 20s ease-in-out infinite alternate;
+  }
+  @keyframes slowZoom { from { transform: scale(1.05); } to { transform: scale(1.12); } }
+  .hero-overlay {
+    position: absolute;
+    inset: 0;
+    background: linear-gradient(to bottom, rgba(43,31,10,0.2) 0%, rgba(43,31,10,0.05) 40%, rgba(43,31,10,0.55) 100%);
+  }
+  .hero-content {
+    position: relative;
+    text-align: center;
+    animation: fadeUp 1.2s ease forwards;
+  }
+  @keyframes fadeUp { from { opacity: 0; transform: translateY(30px); } to { opacity: 1; transform: translateY(0); } }
+  .hero-eyebrow {
+    font-family: 'Jost', sans-serif;
+    font-size: 11px;
+    letter-spacing: 6px;
+    text-transform: uppercase;
+    color: var(--gold-light);
+    margin-bottom: 24px;
+  }
+  .hero-title {
+    font-family: 'Cinzel', serif;
+    font-size: clamp(64px, 10vw, 120px);
+    line-height: 0.9;
+    font-weight: 600;
+    color: #fff;
+    margin-bottom: 16px;
+    letter-spacing: 2px;
+  }
+  .hero-subtitle {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: clamp(18px, 3vw, 28px);
+    font-style: italic;
+    color: var(--gold-light);
+    margin-bottom: 48px;
+    letter-spacing: 1px;
+  }
+  .hero-actions { display: flex; gap: 20px; justify-content: center; flex-wrap: wrap; }
+  .btn-primary {
+    display: inline-block;
+    background: var(--gold);
+    color: #fff;
+    padding: 16px 40px;
+    font-family: 'Jost', sans-serif;
+    font-size: 12px;
+    font-weight: 500;
+    letter-spacing: 3px;
+    text-transform: uppercase;
+    text-decoration: none;
+    transition: all 0.3s;
+    cursor: pointer;
+    border: none;
+  }
+  .btn-primary:hover { background: var(--gold-light); transform: translateY(-2px); box-shadow: 0 8px 30px rgba(201,168,76,0.3); }
+  .btn-outline {
+    display: inline-block;
+    border: 1px solid rgba(255,255,255,0.6);
+    color: #fff;
+    padding: 16px 40px;
+    font-family: 'Jost', sans-serif;
+    font-size: 12px;
+    font-weight: 400;
+    letter-spacing: 3px;
+    text-transform: uppercase;
+    text-decoration: none;
+    transition: all 0.3s;
+    cursor: pointer;
+    background: transparent;
+  }
+  .btn-outline:hover { border-color: #fff; background: rgba(255,255,255,0.1); transform: translateY(-2px); }
+  .scroll-indicator {
+    position: absolute;
+    bottom: 40px;
+    left: 50%;
+    transform: translateX(-50%);
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 8px;
+    color: rgba(255,255,255,0.6);
+    font-size: 10px;
+    letter-spacing: 3px;
+    text-transform: uppercase;
+    animation: bounce 2s ease-in-out infinite;
+  }
+  .scroll-line { width: 1px; height: 40px; background: linear-gradient(to bottom, var(--gold), transparent); }
+  @keyframes bounce { 0%,100%{transform:translateX(-50%) translateY(0)} 50%{transform:translateX(-50%) translateY(8px)} }
+
+  /* ── SECTION STYLES ── */
+  section { padding: 100px 60px; }
+  .section-label {
+    font-family: 'Jost', sans-serif;
+    font-size: 10px;
+    letter-spacing: 5px;
+    text-transform: uppercase;
+    color: var(--gold);
+    margin-bottom: 20px;
+  }
+  .section-title {
+    font-family: 'Cinzel', serif;
+    font-size: clamp(32px, 5vw, 56px);
+    color: var(--cream);
+    line-height: 1.1;
+    margin-bottom: 24px;
+  }
+  .section-desc {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 20px;
+    color: var(--text-light);
+    line-height: 1.7;
+    max-width: 560px;
+  }
+  .divider {
+    width: 60px;
+    height: 1px;
+    background: var(--gold);
+    margin: 32px 0;
+  }
+
+  /* ── ABOUT ── */
+  .about { background: var(--dark-2); display: grid; grid-template-columns: 1fr 1fr; gap: 80px; align-items: center; }
+  .about-images { position: relative; height: 560px; }
+  .about-img-main {
+    position: absolute;
+    top: 0; left: 0;
+    width: 75%;
+    height: 80%;
+    object-fit: cover;
+    animation: fadeIn 1s ease 0.3s both;
+  }
+  .about-img-accent {
+    position: absolute;
+    bottom: 0; right: 0;
+    width: 55%;
+    height: 55%;
+    object-fit: cover;
+    border: 4px solid var(--dark-2);
+    animation: fadeIn 1s ease 0.6s both;
+  }
+  @keyframes fadeIn { from{opacity:0;transform:translateY(20px)} to{opacity:1;transform:translateY(0)} }
+  .gold-tag {
+    position: absolute;
+    top: 50%; left: 50%;
+    transform: translate(-50%, -50%);
+    background: var(--gold);
+    color: #fff;
+    padding: 14px 20px;
+    font-family: 'Cinzel', serif;
+    font-size: 11px;
+    letter-spacing: 2px;
+    text-align: center;
+    white-space: nowrap;
+  }
+
+  /* ── GALLERY ── */
+  .gallery { background: var(--dark); }
+  .gallery-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    grid-template-rows: 280px 280px;
+    gap: 12px;
+    margin-top: 60px;
+  }
+  .gallery-item { overflow: hidden; position: relative; cursor: pointer; }
+  .gallery-item:first-child { grid-column: span 2; }
+  .gallery-item img {
+    width: 100%; height: 100%;
+    object-fit: cover;
+    transition: transform 0.6s ease, filter 0.4s ease;
+    filter: brightness(0.85);
+  }
+  .gallery-item:hover img { transform: scale(1.05); filter: brightness(1); }
+  .gallery-overlay {
+    position: absolute;
+    inset: 0;
+    background: rgba(201,168,76,0);
+    transition: background 0.4s;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+  }
+  .gallery-item:hover .gallery-overlay { background: rgba(201,168,76,0.08); }
+
+  /* ── SPECIALITES ── */
+  .specialites { background: var(--dark-3); }
+  .specialites-header { text-align: center; margin-bottom: 70px; }
+  .specialites-header .section-desc { margin: 0 auto; }
+  .specialites-header .divider { margin: 32px auto; }
+  .specs-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 2px; }
+  .spec-card {
+    background: var(--dark-2);
+    padding: 48px 36px;
+    position: relative;
+    overflow: hidden;
+    transition: transform 0.3s;
+  }
+  .spec-card::before {
+    content: '';
+    position: absolute;
+    top: 0; left: 0;
+    width: 100%; height: 2px;
+    background: var(--gold);
+    transform: scaleX(0);
+    transition: transform 0.4s;
+    transform-origin: left;
+  }
+  .spec-card:hover::before { transform: scaleX(1); }
+  .spec-card:hover { transform: translateY(-4px); }
+  .spec-icon {
+    font-size: 36px;
+    margin-bottom: 20px;
+  }
+  .spec-name {
+    font-family: 'Cinzel', serif;
+    font-size: 18px;
+    color: var(--cream);
+    margin-bottom: 12px;
+  }
+  .spec-desc {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 17px;
+    color: var(--stone);
+    line-height: 1.6;
+    margin-bottom: 16px;
+  }
+  .spec-price {
+    font-family: 'Cinzel', serif;
+    font-size: 14px;
+    color: var(--gold);
+    letter-spacing: 1px;
+  }
+
+  /* ── MENU ── */
+  .menu-section { background: var(--dark-2); }
+  .menu-tabs { display: flex; gap: 0; margin-bottom: 60px; border-bottom: 1px solid rgba(201,168,76,0.2); flex-wrap: wrap; }
+  .menu-tab {
+    padding: 16px 32px;
+    font-family: 'Jost', sans-serif;
+    font-size: 11px;
+    letter-spacing: 3px;
+    text-transform: uppercase;
+    color: var(--stone);
+    cursor: pointer;
+    border: none;
+    background: none;
+    border-bottom: 2px solid transparent;
+    transition: all 0.3s;
+    margin-bottom: -1px;
+  }
+  .menu-tab.active { color: var(--gold); border-bottom-color: var(--gold); }
+  .menu-tab:hover { color: var(--cream-2); }
+  .menu-content { display: none; }
+  .menu-content.active { display: grid; grid-template-columns: 1fr 1fr; gap: 60px; }
+  .menu-category-title {
+    font-family: 'Cinzel', serif;
+    font-size: 14px;
+    color: var(--gold);
+    letter-spacing: 3px;
+    text-transform: uppercase;
+    margin-bottom: 30px;
+    padding-bottom: 12px;
+    border-bottom: 1px solid rgba(201,168,76,0.2);
+  }
+  .menu-item {
+    display: flex;
+    justify-content: space-between;
+    align-items: baseline;
+    padding: 14px 0;
+    border-bottom: 1px solid rgba(43,31,10,0.07);
+    gap: 16px;
+  }
+  .menu-item:last-child { border-bottom: none; }
+  .menu-item-info {}
+  .menu-item-name {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 18px;
+    color: var(--cream);
+    margin-bottom: 4px;
+  }
+  .menu-item-desc {
+    font-size: 12px;
+    color: var(--stone);
+    font-style: italic;
+    letter-spacing: 0.5px;
+  }
+  .menu-item-price {
+    font-family: 'Cinzel', serif;
+    font-size: 14px;
+    color: var(--gold);
+    white-space: nowrap;
+    flex-shrink: 0;
+  }
+
+  /* ── TERRACE ── */
+  .terrace {
+    background: var(--dark);
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 0;
+    min-height: 600px;
+  }
+  .terrace-img {
+    position: relative;
+    overflow: hidden;
+  }
+  .terrace-img img {
+    width: 100%; height: 100%;
+    object-fit: cover;
+    filter: brightness(0.7);
+    transition: transform 0.8s ease;
+  }
+  .terrace-img:hover img { transform: scale(1.03); }
+  .terrace-content {
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    padding: 80px;
+    background: var(--dark-2);
+  }
+
+  /* ── AVIS ── */
+  .avis { background: var(--dark-3); }
+  .avis-header { text-align: center; margin-bottom: 60px; }
+  .avis-header .divider { margin: 24px auto; }
+  .avis-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 24px; max-width: 900px; margin: 0 auto; }
+  .avis-card {
+    background: var(--dark-2);
+    padding: 36px;
+    position: relative;
+    border-left: 2px solid var(--gold);
+  }
+  .stars { color: var(--gold); font-size: 18px; margin-bottom: 16px; letter-spacing: 2px; }
+  .avis-text {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 17px;
+    color: var(--text-light);
+    line-height: 1.7;
+    font-style: italic;
+    margin-bottom: 20px;
+  }
+  .avis-author {
+    font-family: 'Jost', sans-serif;
+    font-size: 11px;
+    letter-spacing: 2px;
+    text-transform: uppercase;
+    color: var(--stone);
+  }
+  .avis-score {
+    position: absolute;
+    top: 24px; right: 24px;
+    font-family: 'Cinzel', serif;
+    font-size: 20px;
+    color: var(--gold);
+  }
+
+  /* ── RESERVATION ── */
+  .reservation {
+    background: linear-gradient(135deg, #F9F3E6 0%, #FDF7EC 50%, #F5EDD8 100%);
+    text-align: center;
+    padding: 120px 60px;
+    position: relative;
+    overflow: hidden;
+  }
+  .reservation::before {
+    content: '';
+    position: absolute;
+    inset: 0;
+    background: radial-gradient(ellipse at center, rgba(201,168,76,0.07) 0%, transparent 70%);
+  }
+  .reservation .section-label, .reservation .section-title, .reservation .section-desc { text-align: center; margin-left: auto; margin-right: auto; }
+  .reservation-actions { display: flex; gap: 20px; justify-content: center; margin-top: 48px; flex-wrap: wrap; }
+  .reservation .btn-outline {
+    border-color: rgba(201,168,76,0.5);
+    color: var(--gold);
+  }
+  .reservation .btn-outline:hover { background: rgba(201,168,76,0.08); border-color: var(--gold); }
+  .contact-info { display: flex; gap: 60px; justify-content: center; margin-top: 60px; flex-wrap: wrap; }
+  .contact-item { text-align: center; }
+  .contact-item-label { font-size: 10px; letter-spacing: 3px; text-transform: uppercase; color: var(--stone); margin-bottom: 8px; }
+  .contact-item-value {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 20px;
+    color: var(--cream);
+  }
+  .contact-item-value a { color: inherit; text-decoration: none; transition: color 0.3s; }
+  .contact-item-value a:hover { color: var(--gold); }
+
+  /* ── FOOTER ── */
+  footer {
+    background: #2B1F0A;
+    border-top: 1px solid rgba(201,168,76,0.25);
+    padding: 60px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 24px;
+  }
+  .footer-logo {
+    font-family: 'Cinzel', serif;
+    font-size: 20px;
+    color: var(--gold);
+  }
+  .footer-copy { font-size: 12px; color: rgba(255,255,255,0.4); letter-spacing: 1px; }
+  .footer-links { display: flex; gap: 32px; }
+  .footer-links a { font-size: 11px; color: rgba(255,255,255,0.4); text-decoration: none; letter-spacing: 2px; text-transform: uppercase; transition: color 0.3s; }
+python3 - << 'PYEOF'
+html = r"""<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Le Repère — Restaurant à Compiègne</title>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,600;1,300;1,400&family=Cinzel:wght@400;600&family=Jost:wght@300;400;500&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --gold: #C9A84C;
+    --gold-light: #E8C97A;
+    --dark: #FAF6EE;
+    --dark-2: #FFFFFF;
+    --dark-3: #F5EFE4;
+    --cream: #2B1F0A;
+    --cream-2: #3D2E10;
+    --stone: #7A6A50;
+    --text-light: #4A3D28;
+  }
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+  html { scroll-behavior: smooth; }
+  body { background: var(--dark); color: var(--cream); font-family: 'Jost', sans-serif; font-weight: 300; overflow-x: hidden; }
+  nav {
+    position: fixed; top: 0; left: 0; right: 0; z-index: 100;
+    display: flex; justify-content: space-between; align-items: center;
+    padding: 20px 60px;
+    background: linear-gradient(to bottom, rgba(250,246,238,0.97) 0%, transparent 100%);
+    transition: background 0.4s;
+  }
+  nav.scrolled { background: rgba(250,246,238,0.98); backdrop-filter: blur(12px); box-shadow: 0 2px 20px rgba(43,31,10,0.08); }
+  .nav-logo { font-family: 'Cinzel', serif; font-size: 22px; letter-spacing: 4px; color: var(--gold); text-decoration: none; }
+  .nav-logo span { color: var(--cream); font-size: 11px; display: block; letter-spacing: 6px; margin-top: 2px; font-family: 'Jost', sans-serif; font-weight: 300; }
+  .nav-links { display: flex; gap: 40px; list-style: none; }
+  .nav-links a { color: var(--cream-2); text-decoration: none; font-size: 12px; letter-spacing: 3px; text-transform: uppercase; transition: color 0.3s; font-family: 'Jost', sans-serif; font-weight: 400; }
+  .nav-links a:hover { color: var(--gold); }
+  .nav-cta { background: var(--gold); color: #fff !important; padding: 10px 24px; font-weight: 500 !important; transition: background 0.3s, transform 0.2s !important; }
+  .nav-cta:hover { background: var(--gold-light) !important; transform: translateY(-1px); color: #fff !important; }
+  .hero { height: 100vh; position: relative; display: flex; align-items: center; justify-content: center; overflow: hidden; }
+  .hero-bg {
+    position: absolute; inset: 0;
+    background-image: url('https://images.unsplash.com/photo-1517248135467-4c7edcad34c4?w=1800&q=80');
+    background-size: cover; background-position: center;
+    filter: brightness(0.45); transform: scale(1.05);
+    animation: slowZoom 20s ease-in-out infinite alternate;
+  }
+  @keyframes slowZoom { from { transform: scale(1.05); } to { transform: scale(1.12); } }
+  .hero-overlay { position: absolute; inset: 0; background: linear-gradient(to bottom, rgba(43,31,10,0.2) 0%, rgba(43,31,10,0.05) 40%, rgba(43,31,10,0.55) 100%); }
+  .hero-content { position: relative; text-align: center; animation: fadeUp 1.2s ease forwards; }
+  @keyframes fadeUp { from { opacity: 0; transform: translateY(30px); } to { opacity: 1; transform: translateY(0); } }
+  .hero-eyebrow { font-family: 'Jost', sans-serif; font-size: 11px; letter-spacing: 6px; text-transform: uppercase; color: var(--gold-light); margin-bottom: 24px; }
+  .hero-title { font-family: 'Cinzel', serif; font-size: clamp(64px, 10vw, 120px); line-height: 0.9; font-weight: 600; color: #fff; margin-bottom: 16px; letter-spacing: 2px; }
+  .hero-subtitle { font-family: 'Cormorant Garamond', serif; font-size: clamp(18px, 3vw, 28px); font-style: italic; color: var(--gold-light); margin-bottom: 48px; letter-spacing: 1px; }
+  .hero-actions { display: flex; gap: 20px; justify-content: center; flex-wrap: wrap; }
+  .btn-primary { display: inline-block; background: var(--gold); color: #fff; padding: 16px 40px; font-family: 'Jost', sans-serif; font-size: 12px; font-weight: 500; letter-spacing: 3px; text-transform: uppercase; text-decoration: none; transition: all 0.3s; cursor: pointer; border: none; }
+  .btn-primary:hover { background: var(--gold-light); transform: translateY(-2px); box-shadow: 0 8px 30px rgba(201,168,76,0.3); }
+  .btn-outline { display: inline-block; border: 1px solid rgba(255,255,255,0.6); color: #fff; padding: 16px 40px; font-family: 'Jost', sans-serif; font-size: 12px; font-weight: 400; letter-spacing: 3px; text-transform: uppercase; text-decoration: none; transition: all 0.3s; cursor: pointer; background: transparent; }
+  .btn-outline:hover { border-color: #fff; background: rgba(255,255,255,0.1); transform: translateY(-2px); }
+  .scroll-indicator { position: absolute; bottom: 40px; left: 50%; transform: translateX(-50%); display: flex; flex-direction: column; align-items: center; gap: 8px; color: rgba(255,255,255,0.6); font-size: 10px; letter-spacing: 3px; text-transform: uppercase; animation: bounce 2s ease-in-out infinite; }
+  .scroll-line { width: 1px; height: 40px; background: linear-gradient(to bottom, var(--gold), transparent); }
+  @keyframes bounce { 0%,100%{transform:translateX(-50%) translateY(0)} 50%{transform:translateX(-50%) translateY(8px)} }
+  section { padding: 100px 60px; }
+  .section-label { font-family: 'Jost', sans-serif; font-size: 10px; letter-spacing: 5px; text-transform: uppercase; color: var(--gold); margin-bottom: 20px; }
+  .section-title { font-family: 'Cinzel', serif; font-size: clamp(32px, 5vw, 56px); color: var(--cream); line-height: 1.1; margin-bottom: 24px; }
+  .section-desc { font-family: 'Cormorant Garamond', serif; font-size: 20px; color: var(--text-light); line-height: 1.7; max-width: 560px; }
+  .divider { width: 60px; height: 1px; background: var(--gold); margin: 32px 0; }
+  .about { background: var(--dark-2); display: grid; grid-template-columns: 1fr 1fr; gap: 80px; align-items: center; }
+  .about-images { position: relative; height: 560px; }
+  .about-img-main { position: absolute; top: 0; left: 0; width: 75%; height: 80%; object-fit: cover; animation: fadeIn 1s ease 0.3s both; }
+  .about-img-accent { position: absolute; bottom: 0; right: 0; width: 55%; height: 55%; object-fit: cover; border: 4px solid var(--dark-2); animation: fadeIn 1s ease 0.6s both; }
+  @keyframes fadeIn { from{opacity:0;transform:translateY(20px)} to{opacity:1;transform:translateY(0)} }
+  .gold-tag { position: absolute; top: 50%; left: 50%; transform: translate(-50%, -50%); background: var(--gold); color: #fff; padding: 14px 20px; font-family: 'Cinzel', serif; font-size: 11px; letter-spacing: 2px; text-align: center; white-space: nowrap; }
+  .gallery { background: var(--dark); }
+  .gallery-grid { display: grid; grid-template-columns: repeat(3, 1fr); grid-template-rows: 280px 280px; gap: 12px; margin-top: 60px; }
+  .gallery-item { overflow: hidden; position: relative; cursor: pointer; }
+  .gallery-item:first-child { grid-column: span 2; }
+  .gallery-item img { width: 100%; height: 100%; object-fit: cover; transition: transform 0.6s ease, filter 0.4s ease; filter: brightness(0.85); }
+  .gallery-item:hover img { transform: scale(1.05); filter: brightness(1); }
+  .gallery-overlay { position: absolute; inset: 0; background: rgba(201,168,76,0); transition: background 0.4s; display: flex; align-items: center; justify-content: center; }
+  .gallery-item:hover .gallery-overlay { background: rgba(201,168,76,0.08); }
+  .specialites { background: var(--dark-3); }
+  .specialites-header { text-align: center; margin-bottom: 70px; }
+  .specialites-header .section-desc { margin: 0 auto; }
+  .specialites-header .divider { margin: 32px auto; }
+  .specs-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 2px; }
+  .spec-card { background: var(--dark-2); padding: 48px 36px; position: relative; overflow: hidden; transition: transform 0.3s; }
+  .spec-card::before { content: ''; position: absolute; top: 0; left: 0; width: 100%; height: 2px; background: var(--gold); transform: scaleX(0); transition: transform 0.4s; transform-origin: left; }
+  .spec-card:hover::before { transform: scaleX(1); }
+  .spec-card:hover { transform: translateY(-4px); }
+  .spec-icon { font-size: 36px; margin-bottom: 20px; }
+  .spec-name { font-family: 'Cinzel', serif; font-size: 18px; color: var(--cream); margin-bottom: 12px; }
+  .spec-desc { font-family: 'Cormorant Garamond', serif; font-size: 17px; color: var(--stone); line-height: 1.6; margin-bottom: 16px; }
+  .spec-price { font-family: 'Cinzel', serif; font-size: 14px; color: var(--gold); letter-spacing: 1px; }
+  .menu-section { background: var(--dark-2); }
+  .menu-tabs { display: flex; gap: 0; margin-bottom: 60px; border-bottom: 1px solid rgba(201,168,76,0.2); flex-wrap: wrap; }
+  .menu-tab { padding: 16px 32px; font-family: 'Jost', sans-serif; font-size: 11px; letter-spacing: 3px; text-transform: uppercase; color: var(--stone); cursor: pointer; border: none; background: none; border-bottom: 2px solid transparent; transition: all 0.3s; margin-bottom: -1px; }
+  .menu-tab.active { color: var(--gold); border-bottom-color: var(--gold); }
+  .menu-tab:hover { color: var(--cream-2); }
+  .menu-content { display: none; }
+  .menu-content.active { display: grid; grid-template-columns: 1fr 1fr; gap: 60px; }
+  .menu-category-title { font-family: 'Cinzel', serif; font-size: 14px; color: var(--gold); letter-spacing: 3px; text-transform: uppercase; margin-bottom: 30px; padding-bottom: 12px; border-bottom: 1px solid rgba(201,168,76,0.2); }
+  .menu-item { display: flex; justify-content: space-between; align-items: baseline; padding: 14px 0; border-bottom: 1px solid rgba(43,31,10,0.07); gap: 16px; }
+  .menu-item:last-child { border-bottom: none; }
+  .menu-item-info {}
+  .menu-item-name { font-family: 'Cormorant Garamond', serif; font-size: 18px; color: var(--cream); margin-bottom: 4px; }
+  .menu-item-desc { font-size: 12px; color: var(--stone); font-style: italic; letter-spacing: 0.5px; }
+  .menu-item-price { font-family: 'Cinzel', serif; font-size: 14px; color: var(--gold); white-space: nowrap; flex-shrink: 0; }
+  .terrace { background: var(--dark); display: grid; grid-template-columns: 1fr 1fr; gap: 0; min-height: 600px; }
+  .terrace-img { position: relative; overflow: hidden; }
+  .terrace-img img { width: 100%; height: 100%; object-fit: cover; filter: brightness(0.7); transition: transform 0.8s ease; }
+  .terrace-img:hover img { transform: scale(1.03); }
+  .terrace-content { display: flex; flex-direction: column; justify-content: center; padding: 80px; background: var(--dark-2); }
+  .avis { background: var(--dark-3); }
+  .avis-header { text-align: center; margin-bottom: 60px; }
+  .avis-header .divider { margin: 24px auto; }
+  .avis-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 24px; max-width: 900px; margin: 0 auto; }
+  .avis-card { background: var(--dark-2); padding: 36px; position: relative; border-left: 2px solid var(--gold); }
+  .stars { color: var(--gold); font-size: 18px; margin-bottom: 16px; letter-spacing: 2px; }
+  .avis-text { font-family: 'Cormorant Garamond', serif; font-size: 17px; color: var(--text-light); line-height: 1.7; font-style: italic; margin-bottom: 20px; }
+  .avis-author { font-family: 'Jost', sans-serif; font-size: 11px; letter-spacing: 2px; text-transform: uppercase; color: var(--stone); }
+  .avis-score { position: absolute; top: 24px; right: 24px; font-family: 'Cinzel', serif; font-size: 20px; color: var(--gold); }
+  .reservation { background: linear-gradient(135deg, #F9F3E6 0%, #FDF7EC 50%, #F5EDD8 100%); text-align: center; padding: 120px 60px; position: relative; overflow: hidden; }
+  .reservation::before { content: ''; position: absolute; inset: 0; background: radial-gradient(ellipse at center, rgba(201,168,76,0.07) 0%, transparent 70%); }
+  .reservation .section-label, .reservation .section-title, .reservation .section-desc { text-align: center; margin-left: auto; margin-right: auto; }
+  .reservation-actions { display: flex; gap: 20px; justify-content: center; margin-top: 48px; flex-wrap: wrap; }
+  .reservation .btn-outline { border-color: rgba(201,168,76,0.5); color: var(--gold); }
+  .reservation .btn-outline:hover { background: rgba(201,168,76,0.08); border-color: var(--gold); }
+  .contact-info { display: flex; gap: 60px; justify-content: center; margin-top: 60px; flex-wrap: wrap; }
+  .contact-item { text-align: center; }
+  .contact-item-label { font-size: 10px; letter-spacing: 3px; text-transform: uppercase; color: var(--stone); margin-bottom: 8px; }
+  .contact-item-value { font-family: 'Cormorant Garamond', serif; font-size: 20px; color: var(--cream); }
+  .contact-item-value a { color: inherit; text-decoration: none; transition: color 0.3s; }
+  .contact-item-value a:hover { color: var(--gold); }
+  footer { background: #2B1F0A; border-top: 1px solid rgba(201,168,76,0.25); padding: 60px; display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 24px; }
+  .footer-logo { font-family: 'Cinzel', serif; font-size: 20px; color: var(--gold); }
+  .footer-copy { font-size: 12px; color: rgba(255,255,255,0.4); letter-spacing: 1px; }
+  .footer-links { display: flex; gap: 32px; }
+  .footer-links a { font-size: 11px; color: rgba(255,255,255,0.4); text-decoration: none; letter-spacing: 2px; text-transform: uppercase; transition: color 0.3s; }
+  .footer-links a:hover { color: var(--gold); }
+  .reveal { opacity: 0; transform: translateY(30px); transition: opacity 0.8s ease, transform 0.8s ease; }
+  .reveal.visible { opacity: 1; transform: translateY(0); }
+  @media (max-width: 900px) {
+    nav { padding: 16px 24px; }
+    .nav-links { display: none; }
+    section { padding: 70px 24px; }
+    .about { grid-template-columns: 1fr; gap: 48px; }
+    .about-images { height: 360px; }
+    .specs-grid { grid-template-columns: 1fr; gap: 2px; }
+    .gallery-grid { grid-template-columns: 1fr 1fr; grid-template-rows: auto; }
+    .gallery-item:first-child { grid-column: span 2; }
+    .menu-content.active { grid-template-columns: 1fr; gap: 40px; }
+    .terrace { grid-template-columns: 1fr; }
+    .terrace-img { height: 300px; }
+    .terrace-content { padding: 48px 24px; }
+    .avis-grid { grid-template-columns: 1fr; }
+    footer { flex-direction: column; text-align: center; padding: 40px 24px; }
+    .contact-info { gap: 32px; }
+  }
+</style>
+</head>
+<body>
+
+<nav id="mainNav">
+  <a class="nav-logo" href="#">LE REPÈRE<span>Compiègne · Cuisine du Monde</span></a>
+  <ul class="nav-links">
+    <li><a href="#about">À propos</a></li>
+    <li><a href="#specialites">Spécialités</a></li>
+    <li><a href="#menu">Menu</a></li>
+    <li><a href="#terrace">Terrasse</a></li>
+    <li><a href="#avis">Avis</a></li>
+    <li><a href="https://share.google/H4Q0hhOXqodjiwCVi" target="_blank" class="nav-cta">Réserver</a></li>
+  </ul>
+</nav>
+
+<section class="hero" id="hero">
+  <div class="hero-bg"></div>
+  <div class="hero-overlay"></div>
+  <div class="hero-content">
+    <p class="hero-eyebrow">Restaurant · Compiègne</p>
+    <h1 class="hero-title">LE REPÈRE</h1>
+    <p class="hero-subtitle">Cuisine du Monde au bord de l'Oise</p>
+    <div class="hero-actions">
+      <a href="https://share.google/H4Q0hhOXqodjiwCVi" target="_blank" class="btn-primary">Réserver une table</a>
+      <a href="#menu" class="btn-outline">Voir la carte</a>
+    </div>
+  </div>
+  <div class="scroll-indicator">
+    <div class="scroll-line"></div>
+    <span>Découvrir</span>
+  </div>
+</section>
+
+<section class="about" id="about">
+  <div class="about-images reveal">
+    <img class="about-img-main"
+      src="https://images.unsplash.com/photo-1414235077428-338989a2e8c0?w=900&q=80"
+      alt="Plat gastronomique du Repère"
+      style="object-position: center center;"
+      onerror="this.src='https://images.unsplash.com/photo-1504674900247-0877df9cc836?w=900&q=80'">
+    <img class="about-img-accent"
+      src="https://images.unsplash.com/photo-1470124182917-cc6e71b22ecc?w=700&q=80"
+      alt="Crème brûlée maison"
+      style="object-position: center center;"
+      onerror="this.src='https://images.unsplash.com/photo-1551024601-bec78aea704b?w=700&q=80'">
+    <div class="gold-tag">★ Fait Maison</div>
+  </div>
+  <div class="reveal">
+    <p class="section-label">Notre histoire</p>
+    <h2 class="section-title">Un repère pour les gourmands</h2>
+    <div class="divider"></div>
+    <p class="section-desc">
+      Niché au bord de l'Oise, à deux pas du centre de Compiègne, Le Repère vous invite à un voyage culinaire unique.
+      Notre cuisine du monde marie les saveurs d'ici et d'ailleurs : tajines parfumés, couscous généreux, magrets dorés, burgers gourmands…
+    </p>
+    <br><br>
+    <p class="section-desc" style="font-style:italic; color: var(--stone);">
+      "Une cuisine excellente et un patron très gentil et aux petits soins."
+      <br>— Stacy B., client fidèle
+    </p>
+    <div class="divider"></div>
+    <a href="#specialites" class="btn-outline" style="border-color:rgba(201,168,76,0.5);color:var(--gold);">Nos spécialités →</a>
+  </div>
+</section>
+
+<section class="gallery" id="gallery">
+  <div style="text-align:center;">
+    <p class="section-label">Nos plats en images</p>
+    <h2 class="section-title">La table du Repère</h2>
+  </div>
+  <div class="gallery-grid reveal">
+    <div class="gallery-item">
+      <img src="https://images.unsplash.com/photo-1504674900247-0877df9cc836?w=1200&q=80"
+        alt="Plat gastronomique" style="object-position: center center;"
+        onerror="this.src='https://images.unsplash.com/photo-1546069901-ba9599a7e63c?w=1200&q=80'">
+      <div class="gallery-overlay"></div>
+    </div>
+    <div class="gallery-item">
+      <img src="https://images.unsplash.com/photo-1555939594-58d7cb561ad1?w=800&q=80"
+        alt="Brochettes grillées" style="object-position: center center;"
+        onerror="this.src='https://images.unsplash.com/photo-1432139555190-58524dae6a55?w=800&q=80'">
+      <div class="gallery-overlay"></div>
+    </div>
+    <div class="gallery-item">
+      <img src="https://images.unsplash.com/photo-1567620905732-2d1ec7ab7445?w=800&q=80"
+        alt="Cuisine du monde" style="object-position: center center;"
+        onerror="this.src='https://images.unsplash.com/photo-1414235077428-338989a2e8c0?w=800&q=80'">
+      <div class="gallery-overlay"></div>
+    </div>
+    <div class="gallery-item">
+      <img src="https://images.unsplash.com/photo-1470124182917-cc6e71b22ecc?w=800&q=80"
+        alt="Crème brûlée maison" style="object-position: center center;"
+        onerror="this.src='https://images.unsplash.com/photo-1551024601-bec78aea704b?w=800&q=80'">
+      <div class="gallery-overlay"></div>
+    </div>
+    <div class="gallery-item">
+      <img src="https://images.unsplash.com/photo-1600891964092-4316c288032e?w=800&q=80"
+        alt="Ambiance restaurant" style="object-position: center center;"
+        onerror="this.src='https://images.unsplash.com/photo-1517248135467-4c7edcad34c4?w=800&q=80'">
+      <div class="gallery-overlay"></div>
+    </div>
+  </div>
+</section>
+
+<section class="specialites" id="specialites">
+  <div class="specialites-header reveal">
+    <p class="section-label">Ce qui nous définit</p>
+    <h2 class="section-title">Nos Spécialités</h2>
+    <div class="divider"></div>
+    <p class="section-desc">De la cuisine maison élaborée avec passion, mêlant les traditions du Maghreb, de la France et du monde entier.</p>
+  </div>
+  <div class="specs-grid reveal">
+    <div class="spec-card"><div class="spec-icon">🫕</div><div class="spec-name">Tajines</div><div class="spec-desc">Mijoté aux épices douces avec des légumes fondants. Tajine poulet ou kefta, une invitation en voyage dès la première bouchée.</div><div class="spec-price">À partir de 18,90 €</div></div>
+    <div class="spec-card"><div class="spec-icon">🍲</div><div class="spec-name">Couscous</div><div class="spec-desc">Sauce maison aux légumes variés, semoule moelleuse. Du végétarien au Royal avec 3 viandes, pour tous les appétits.</div><div class="spec-price">De 12,90 € à 20,90 €</div></div>
+    <div class="spec-card"><div class="spec-icon">🦆</div><div class="spec-name">Magret de Canard</div><div class="spec-desc">Magret poêlé, sauce à l'orange maison. Un classique de la gastronomie française revisité avec soin par notre chef.</div><div class="spec-price">22,50 €</div></div>
+    <div class="spec-card"><div class="spec-icon">🥩</div><div class="spec-name">Brochettes</div><div class="spec-desc">Brochette de filet mignon grillé à la perfection, accompagnée de ses frites maison et d'une salade fraîche.</div><div class="spec-price">18,90 €</div></div>
+    <div class="spec-card"><div class="spec-icon">🍔</div><div class="spec-name">Burgers Gourmands</div><div class="spec-desc">Le Classique ou le Savoyard au reblochon fondant et bacon croustillant. Des burgers qui se prennent au sérieux.</div><div class="spec-price">De 16,90 € à 17,90 €</div></div>
+    <div class="spec-card"><div class="spec-icon">🍮</div><div class="spec-name">Desserts Maison</div><div class="spec-desc">Crème brûlée dorée à la flamme, tiramisu onctueux, tarte du jour... Une fin de repas à la hauteur du reste.</div><div class="spec-price">De 5,20 € à 6,90 €</div></div>
+  </div>
+</section>
+
+<section class="menu-section" id="menu">
+  <div style="text-align:center; margin-bottom:60px;" class="reveal">
+    <p class="section-label">La carte complète</p>
+    <h2 class="section-title">Notre Menu</h2>
+    <div class="divider" style="margin:24px auto;"></div>
+  </div>
+  <div class="menu-tabs">
+    <button class="menu-tab active" onclick="showMenu('plats')">Plats</button>
+    <button class="menu-tab" onclick="showMenu('burgers')">Burgers &amp; Pâtes</button>
+    <button class="menu-tab" onclick="showMenu('tapas')">Tapas</button>
+    <button class="menu-tab" onclick="showMenu('desserts')">Desserts</button>
+    <button class="menu-tab" onclick="showMenu('boissons')">Boissons</button>
+    <button class="menu-tab" onclick="showMenu('cocktails')">Cocktails</button>
+  </div>
+  <div class="menu-content active" id="menu-plats">
+    <div>
+      <div class="menu-category-title">Viandes &amp; Poissons</div>
+      <div class="menu-item"><div class="menu-item-info"><div class="menu-item-name">Magret de Canard Poêlé</div><div class="menu-item-desc">Sauce à l'orange maison</div></div><div class="menu-item-price">22,50 €</div></div>
+      <div class="menu-item"><div class="menu-item-info"><div class="menu-item-name">Escalope de Poulet</div></div><div class="menu-item-price">15,50 €</div></div>
+      <div class="menu-item"><div class="menu-item-info"><div class="menu-item-name">Brochette de Filet Mignon</div></div><div class="menu-item-price">18,90 €</div></div>
+      <div class="menu-category-title" style="margin-top:36px;">Tajines</div>
+      <div class="menu-item"><div class="menu-item-info"><div class="menu-item-name">Tajine Poulet</div><div class="menu-item-desc">Épices douces, légumes fondants</div></div><div class="menu-item-price">18,90 €</div></div>
+      <div class="menu-item"><div class="menu-item-info"><div class="menu-item-name">Tajine Kefta</div><div class="menu-item-desc">Boulettes de viande hachée mijotées</div></div><div class="menu-item-price">18,90 €</div></div>
+    </div>
+    <div>
+      <div class="menu-category-title">Couscous</div>
+      <div class="menu-item"><div class="menu-item-info"><div class="menu-item-name">Couscous Végétarien</div><div class="menu-item-desc">Sauce maison, légumes variés, semoule</div></div><div class="menu-item-price">12,90 €</div></div>
+      <div class="menu-item"><div class="menu-item-info"><div class="menu-item-name">Couscous 1 viande</div><div class="menu-item-desc">Kefta, poulet ou merguez au choix</div></div><div class="menu-item-price">14,90 €</div></div>
+      <div class="menu-item"><div class="menu-item-info"><div class="menu-item-name">Couscous 2 viandes</div><div class="menu-item-desc">2 viandes au choix</div></div><div class="menu-item-price">18,90 €</div></div>
+      <div class="menu-item"><div class="menu-item-info"><div class="menu-item-name">Couscous Royal</div><div class="menu-item-desc">Kefta, poulet et merguez</div></div><div class="menu-item-price">20,90 €</div></div>
+      <div class="menu-category-title" style="margin-top:36px;">Pâtes</div>
+      <div class="menu-item"><div class="menu-item-info"><div class="menu-item-name">Pâtes du Jour</div></div><div class="menu-item-price">15,50 €</div></div>
+    </div>
+  </div>
+  <div class="menu-content" id="menu-burgers">
+    <div>
+      <div class="menu-category-title">Burgers</div>
+      <div class="menu-item"><div class="menu-item-info"><div class="menu-item-name">Le Classique</div><div class="menu-item-desc">Sauce burger, salade, tomate, oignons frits, cornichons, steak haché, cheddar</div></div><div class="menu-item-price">16,90 €</div></div>
+      <div class="menu-item"><div class="menu-item-info"><div class="menu-item-name">Le Savoyard</div><div class="menu-item-desc">Sauce BBQ, salade, tomate, cornichons, steak haché, oignons frits, reblochon, bacon</div></div><div class="menu-item-price">17,90 €</div></div>
+    </div>
+    <div>
+      <div class="menu-category-title">Pâtes</div>
+      <div class="menu-item"><div class="menu-item-info"><div class="menu-item-name">Pâtes du Jour</div><div class="menu-item-desc">Selon la création du chef</div></div><div class="menu-item-price">15,50 €</div></div>
+    </div>
+  </div>
+  <div class="menu-content" id="menu-tapas">
+    <div>
+      <div class="menu-category-title">Grinotage &amp; Tapas</div>
+      <div class="menu-item"><div class="menu-item-info"><div class="menu-item-name">Planche de Charcuterie</div></div><div class="menu-item-price">14,90 €</div></div>
+      <div class="menu-item"><div class="menu-item-info"><div class="menu-item-name">Planche de Fromage</div></div><div class="menu-item-price">12,90 €</div></div>
+      <div class="menu-item"><div class="menu-item-info"><div class="menu-item-name">Planche Mixte</div></div><div class="menu-item-price">16,90 €</div></div>
+    </div>
+    <div>
+      <div class="menu-category-title">Bières</div>
+      <div class="menu-item"><div class="menu-item-info"><div class="menu-item-name">Blonde</div><div class="menu-item-desc">25cl / 50cl</div></div><div class="menu-item-price">3,50 € / 6 €</div></div>
+      <div class="menu-item"><div class="menu-item-info"><div class="menu-item-name">Triple</div><div class="menu-item-desc">25cl / 50cl</div></div><div class="menu-item-price">5,20 € / 8,50 €</div></div>
+      <div class="menu-item"><div class="menu-item-info"><div class="menu-item-name">IPA</div><div class="menu-item-desc">25cl / 50cl</div></div><div class="menu-item-price">5 € / 8,50 €</div></div>
+      <div class="menu-item"><div class="menu-item-info"><div class="menu-item-name">Blanche / Ambrée</div><div class="menu-item-desc">25cl / 50cl</div></div><div class="menu-item-price">4,80 € / 8 €</div></div>
+      <div class="menu-item"><div class="menu-item-info"><div class="menu-item-name">Heineken / Super Bock</div></div><div class="menu-item-price">3,50 €</div></div>
+    </div>
+  </div>
+  <div class="menu-content" id="menu-desserts">
+    <div>
+      <div class="menu-category-title">Desserts</div>
+      <div class="menu-item"><div class="menu-item-info"><div class="menu-item-name">Tiramisu</div></div><div class="menu-item-price">6 €</div></div>
+      <div class="menu-item"><div class="menu-item-info"><div class="menu-item-name">Crème Brûlée</div></div><div class="menu-item-price">6 €</div></div>
+      <div class="menu-item"><div class="menu-item-info"><div class="menu-item-name">Fromage blanc</div><div class="menu-item-desc">Nappé d'un coulis de fruits rouges</div></div><div class="menu-item-price">5,20 €</div></div>
+      <div class="menu-item"><div class="menu-item-info"><div class="menu-item-name">Tarte du Jour</div></div><div class="menu-item-price">6,90 €</div></div>
+      <div class="menu-item"><div class="menu-item-info"><div class="menu-item-name">Pâtisserie du Jour</div><div class="menu-item-desc">Selon disponibilités</div></div><div class="menu-item-price">6,50 €</div></div>
+    </div>
+    <div>
+      <div class="menu-category-title">Boissons Chaudes</div>
+      <div class="menu-item"><div class="menu-item-info"><div class="menu-item-name">Expresso / Décaféiné</div></div><div class="menu-item-price">2 €</div></div>
+      <div class="menu-item"><div class="menu-item-info"><div class="menu-item-name">Café Crème</div></div><div class="menu-item-price">3,80 €</div></div>
+      <div class="menu-item"><div class="menu-item-info"><div class="menu-item-name">Cappuccino</div></div><div class="menu-item-price">4,10 €</div></div>
+      <div class="menu-item"><div class="menu-item-info"><div class="menu-item-name">Chocolat Chaud / Viennois</div></div><div class="menu-item-price">3,80 - 4,10 €</div></div>
+      <div class="menu-item"><div class="menu-item-info"><div class="menu-item-name">Thé / Infusion</div></div><div class="menu-item-price">2,90 €</div></div>
+    </div>
+  </div>
+  <div class="menu-content" id="menu-boissons">
+    <div>
+      <div class="menu-category-title">Vins Rouges</div>
+      <div class="menu-item"><div class="menu-item-info"><div class="menu-item-name">Côtes du Rhône</div><div class="menu-item-desc">14cl / 25cl / 50cl / Bouteille</div></div><div class="menu-item-price">5,30 / 9,80 / 15,50 / 24,50 €</div></div>
+      <div class="menu-item"><div class="menu-item-info"><div class="menu-item-name">Merlot</div><div class="menu-item-desc">14cl / 25cl / 50cl / Bouteille</div></div><div class="menu-item-price">4,60 / 7,90 / 12,50 / 19,90 €</div></div>
+      <div class="menu-item"><div class="menu-item-info"><div class="menu-item-name">Bordeaux</div><div class="menu-item-desc">14cl / 25cl / 50cl / Bouteille</div></div><div class="menu-item-price">5,60 / 9,90 / 15,80 / 26,50 €</div></div>
+      <div class="menu-item"><div class="menu-item-info"><div class="menu-item-name">Brouilly</div><div class="menu-item-desc">Bouteille</div></div><div class="menu-item-price">25,90 €</div></div>
+      <div class="menu-category-title" style="margin-top:30px;">Vins Blancs</div>
+      <div class="menu-item"><div class="menu-item-info"><div class="menu-item-name">Sauvignon</div><div class="menu-item-desc">14cl / 25cl / 50cl / Bouteille</div></div><div class="menu-item-price">4,60 / 7,20 / 12,90 / 21,50 €</div></div>
+      <div class="menu-item"><div class="menu-item-info"><div class="menu-item-name">Chardonnay</div><div class="menu-item-desc">14cl / 25cl / 50cl / Bouteille</div></div><div class="menu-item-price">4,80 / 7,40 / 13,20 / 23 €</div></div>
+      <div class="menu-item"><div class="menu-item-info"><div class="menu-item-name">Blanc Moelleux</div><div class="menu-item-desc">14cl / 25cl / 50cl / Bouteille</div></div><div class="menu-item-price">5,90 / 11,60 / 19,90 / 29 €</div></div>
+    </div>
+    <div>
+      <div class="menu-category-title">Vins Rosés</div>
+      <div class="menu-item"><div class="menu-item-info"><div class="menu-item-name">Côtes de Provence</div><div class="menu-item-desc">14cl / 25cl / 50cl / Bouteille</div></div><div class="menu-item-price">6,20 / 9,90 / 13,50 / 24,50 €</div></div>
+      <div class="menu-item"><div class="menu-item-info"><div class="menu-item-name">Côte du Var</div></div><div class="menu-item-price">4,50 / 7,90 / 11,50 / 21,50 €</div></div>
+      <div class="menu-item"><div class="menu-item-info"><div class="menu-item-name">Boulaouane</div></div><div class="menu-item-price">6 / 10,50 / 16,50 / 24 €</div></div>
+      <div class="menu-category-title" style="margin-top:30px;">Softs</div>
+      <div class="menu-item"><div class="menu-item-info"><div class="menu-item-name">Coca / Coca Zéro</div></div><div class="menu-item-price">4 €</div></div>
+      <div class="menu-item"><div class="menu-item-info"><div class="menu-item-name">Jus de Fruits</div></div><div class="menu-item-price">3,90 €</div></div>
+      <div class="menu-item"><div class="menu-item-info"><div class="menu-item-name">Eau plate 25cl / 1L</div></div><div class="menu-item-price">2,50 / 4,50 €</div></div>
+      <div class="menu-item"><div class="menu-item-info"><div class="menu-item-name">Red Bull</div></div><div class="menu-item-price">4,90 €</div></div>
+      <div class="menu-item"><div class="menu-item-info"><div class="menu-item-name">Champagne (Bouteille)</div></div><div class="menu-item-price">45 €</div></div>
+    </div>
+  </div>
+  <div class="menu-content" id="menu-cocktails">
+    <div>
+      <div class="menu-category-title">Cocktails</div>
+      <div class="menu-item"><div class="menu-item-info"><div class="menu-item-name">Mojito</div><div class="menu-item-desc">Rhum blanc, citron vert, menthe, perrier, sucre roux</div></div><div class="menu-item-price">8 €</div></div>
+      <div class="menu-item"><div class="menu-item-info"><div class="menu-item-name">Mojito Royal</div><div class="menu-item-desc">Rhum blanc, citron vert, menthe, champagne</div></div><div class="menu-item-price">10 €</div></div>
+      <div class="menu-item"><div class="menu-item-info"><div class="menu-item-name">Spritz</div><div class="menu-item-desc">Aperol, prosecco, eau gazeuse</div></div><div class="menu-item-price">8 €</div></div>
+      <div class="menu-item"><div class="menu-item-info"><div class="menu-item-name">Spritz Royal</div><div class="menu-item-desc">Aperol, champagne</div></div><div class="menu-item-price">10 €</div></div>
+      <div class="menu-item"><div class="menu-item-info"><div class="menu-item-name">Sex on the Beach</div><div class="menu-item-desc">Vodka, jus d'ananas, jus de cranberry, crème de mûre</div></div><div class="menu-item-price">8 €</div></div>
+      <div class="menu-item"><div class="menu-item-info"><div class="menu-item-name">Margarita</div><div class="menu-item-desc">Tequila, citron pressé, sucre de canne</div></div><div class="menu-item-price">8 €</div></div>
+      <div class="menu-item"><div class="menu-item-info"><div class="menu-item-name">Planteur</div><div class="menu-item-desc">Rhum, grenadine, cocktail exotique, citron vert</div></div><div class="menu-item-price">8 €</div></div>
+      <div class="menu-item"><div class="menu-item-info"><div class="menu-item-name">Whisky Sour</div><div class="menu-item-desc">Whisky, sucre de canne, citron vert</div></div><div class="menu-item-price">8 €</div></div>
+      <div class="menu-item"><div class="menu-item-info"><div class="menu-item-name">Gin Tonic</div><div class="menu-item-desc">Gin, schweppes tonic, citron vert</div></div><div class="menu-item-price">8 €</div></div>
+      <div class="menu-item"><div class="menu-item-info"><div class="menu-item-name">Tequila Sunrise</div><div class="menu-item-desc">Tequila, jus d'orange, grenadine</div></div><div class="menu-item-price">8 €</div></div>
+      <div class="menu-item"><div class="menu-item-info"><div class="menu-item-name">Pina Colada</div><div class="menu-item-desc">Rhum, jus d'ananas, lait de coco</div></div><div class="menu-item-price">8 €</div></div>
+      <div class="menu-item"><div class="menu-item-info"><div class="menu-item-name">Jagerbomb</div><div class="menu-item-desc">Red Bull, Jager</div></div><div class="menu-item-price">8 €</div></div>
+    </div>
+    <div>
+      <div class="menu-category-title">Cocktails Sans Alcool</div>
+      <div class="menu-item"><div class="menu-item-info"><div class="menu-item-name">Virgin Mojito</div><div class="menu-item-desc">Perrier, sucre roux, sirop de sucre de canne, menthe</div></div><div class="menu-item-price">6,50 €</div></div>
+      <div class="menu-item"><div class="menu-item-info"><div class="menu-item-name">Exotique</div><div class="menu-item-desc">Jus de fruit exotique, sirop de grenadine, citron vert</div></div><div class="menu-item-price">6,50 €</div></div>
+      <div class="menu-item"><div class="menu-item-info"><div class="menu-item-name">Virgin Spritz</div><div class="menu-item-desc">Sirop d'orange et de citron, soda</div></div><div class="menu-item-price">6,50 €</div></div>
+      <div class="menu-item"><div class="menu-item-info"><div class="menu-item-name">Virgin Colada</div><div class="menu-item-desc">Jus d'orange, jus d'ananas, lait de coco</div></div><div class="menu-item-price">6,50 €</div></div>
+      <div class="menu-category-title" style="margin-top:30px;">Apéritifs &amp; Alcools</div>
+      <div class="menu-item"><div class="menu-item-info"><div class="menu-item-name">Kir Vin Blanc</div></div><div class="menu-item-price">4,50 €</div></div>
+      <div class="menu-item"><div class="menu-item-info"><div class="menu-item-name">Kir Royal</div></div><div class="menu-item-price">7,50 €</div></div>
+      <div class="menu-item"><div class="menu-item-info"><div class="menu-item-name">Ricard / Pastis</div></div><div class="menu-item-price">3,50 €</div></div>
+      <div class="menu-item"><div class="menu-item-info"><div class="menu-item-name">Gin / Vodka / Rhum</div></div><div class="menu-item-price">6 €</div></div>
+      <div class="menu-item"><div class="menu-item-info"><div class="menu-item-name">Jack Daniel's / Tequila</div></div><div class="menu-item-price">7 €</div></div>
+      <div class="menu-item"><div class="menu-item-info"><div class="menu-item-name">Chivas / Gin Spécial / Rhum Spécial</div></div><div class="menu-item-price">9 €</div></div>
+      <div class="menu-item"><div class="menu-item-info"><div class="menu-item-name">Cognac / Baileys</div></div><div class="menu-item-price">8 €</div></div>
+    </div>
+  </div>
+</section>
+
+<section class="terrace" id="terrace">
+  <div class="terrace-img">
+    <img src="https://images.unsplash.com/photo-1533777324565-a040eb52facd?w=1200&q=80"
+      alt="Terrasse du Repère avec vue sur l'Oise"
+      style="object-position: center center;"
+      onerror="this.src='https://images.unsplash.com/photo-1559339352-11d035aa65de?w=1200&q=80'">
+  </div>
+  <div class="terrace-content reveal">
+    <p class="section-label">L'expérience unique</p>
+    <h2 class="section-title">La Terrasse sur l'Oise</h2>
+    <div class="divider"></div>
+    <p class="section-desc">
+      Profitez d'un cadre exceptionnel avec vue directe sur l'Oise et ses berges verdoyantes. La terrasse du Repère vous offre une expérience déjeunée ou dînatoire incomparable, dans l'air doux de Compiègne.
+    </p>
+    <br><br>
+    <p class="section-desc" style="color: var(--stone); font-style:italic;">
+      "Sur la terrasse avec vue sur l'Oise… un moment très agréable !"
+      <br>— Hervé B.
+    </p>
+    <div class="divider"></div>
+    <a href="https://share.google/H4Q0hhOXqodjiwCVi" target="_blank" class="btn-primary">Réserver la terrasse</a>
+  </div>
+</section>
+
+<section class="avis" id="avis">
+  <div class="avis-header reveal">
+    <p class="section-label">Ils nous font confiance</p>
+    <h2 class="section-title">Avis de nos clients</h2>
+    <div class="divider"></div>
+  </div>
+  <div class="avis-grid reveal">
+    <div class="avis-card">
+      <div class="stars">★★★★★</div><div class="avis-score">10</div>
+      <p class="avis-text">Une cuisine excellente et un patron très gentil et aux petits soins. Nous y sommes retournés le lendemain soir et encore une fois, nous n'étions absolument pas déçus.</p>
+      <div class="avis-author">Stacy B. · il y a 14 jours</div>
+    </div>
+    <div class="avis-card">
+      <div class="stars">★★★★★</div><div class="avis-score">9,5</div>
+      <p class="avis-text">Début du beau temps, très bien accueillis par le patron. Repas de qualité et service rapide ! Sur la terrasse avec vue sur l'Oise. Moment très agréable !</p>
+      <div class="avis-author">Hervé B. · il y a 23 jours</div>
+    </div>
+    <div class="avis-card">
+      <div class="stars">★★★★★</div><div class="avis-score">9,5</div>
+      <p class="avis-text">Excellent et le chef cuisinier est une pépite ! Un super accueil et un régal avec du fait maison !</p>
+      <div class="avis-author">Ines A. · il y a 3 mois</div>
+    </div>
+    <div class="avis-card">
+      <div class="stars">★★★★☆</div><div class="avis-score">8,5</div>
+      <p class="avis-text">Accueil et service chaleureux. Le couscous est très bon. Un bon moment.</p>
+      <div class="avis-author">Elodie C. · il y a 12 jours</div>
+    </div>
+  </div>
+</section>
+
+<section class="reservation" id="reservation">
+  <div class="reveal" style="position:relative;">
+    <p class="section-label">Venez nous rendre visite</p>
+    <h2 class="section-title">Réservez votre table</h2>
+    <div class="divider" style="margin:24px auto;"></div>
+    <p class="section-desc">
+      Que ce soit pour un repas en famille, entre amis ou un dîner romantique en terrasse, Le Repère vous accueille chaleureusement. Réservez directement sur TheFork.
+    </p>
+    <div class="reservation-actions">
+      <a href="https://share.google/H4Q0hhOXqodjiwCVi" target="_blank" class="btn-primary">Réserver sur TheFork</a>
+      <a href="tel:0344856820" class="btn-outline">📞 03 44 85 68 20</a>
+    </div>
+    <div class="contact-info">
+      <div class="contact-item"><div class="contact-item-label">Adresse</div><div class="contact-item-value">10 Rue de Harlay<br>60200 Compiègne</div></div>
+      <div class="contact-item"><div class="contact-item-label">Téléphone</div><div class="contact-item-value"><a href="tel:0344856820">03 44 85 68 20</a></div></div>
+      <div class="contact-item"><div class="contact-item-label">Prix moyen</div><div class="contact-item-value">~20 € / personne</div></div>
+      <div class="contact-item"><div class="contact-item-label">Cuisine</div><div class="contact-item-value">Du Monde</div></div>
+    </div>
+  </div>
+</section>
+
+<footer>
+  <div class="footer-logo">LE REPÈRE</div>
+  <div class="footer-copy">© 2025 Le Repère · 10 Rue de Harlay, 60200 Compiègne</div>
+  <div class="footer-links">
+    <a href="tel:0344856820">Contact</a>
+    <a href="https://share.google/H4Q0hhOXqodjiwCVi" target="_blank">Réserver</a>
+    <a href="#menu">Menu</a>
+  </div>
+</footer>
+
+<script>
+  window.addEventListener('scroll', () => {
+    document.getElementById('mainNav').classList.toggle('scrolled', window.scrollY > 60);
+  });
+  function showMenu(id) {
+    document.querySelectorAll('.menu-tab').forEach(t => t.classList.remove('active'));
+    document.querySelectorAll('.menu-content').forEach(c => c.classList.remove('active'));
+    event.target.classList.add('active');
+    document.getElementById('menu-' + id).classList.add('active');
+  }
+  const reveals = document.querySelectorAll('.reveal');
+  const observer = new IntersectionObserver((entries) => {
+    entries.forEach(e => { if (e.isIntersecting) { e.target.classList.add('visible'); } });
+  }, { threshold: 0.12 });
+  reveals.forEach(el => observer.observe(el));
+</script>
+</body>
+</html>"""
+
+with open('/mnt/user-data/outputs/le-repere.html', 'w', encoding='utf-8') as f:
+    f.write(html)
+print("OK - wrote", len(html), "chars")
+PYEOF
+  {
+  "returncode" : 0,
+  "stdout" : "OK - wrote 42558 chars\n",
+  "stderr" : ""
+}
